@@ -43,7 +43,10 @@ export function AccountScreen({ session, onBack, onAuthenticated, onSignedOut }:
         const { data, error } = await supabase.auth.signUp({
           email: email.trim(),
           password,
-          options: { data: { display_name: displayName.trim() || undefined } },
+          options: {
+            emailRedirectTo: 'essenza://',
+            data: { display_name: displayName.trim() || undefined },
+          },
         });
         if (error) throw error;
         if (data.session) onAuthenticated();
