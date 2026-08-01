@@ -2,7 +2,6 @@ services:
   - type: web
     name: essenza
     runtime: static
-    plan: free
     rootDir: mobile
     buildCommand: npm ci && npm run build:web
     staticPublishPath: ./dist
