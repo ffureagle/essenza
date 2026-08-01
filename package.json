@@ -1,0 +1,17 @@
+{
+  "name": "parfum-community-mvp",
+  "private": true,
+  "scripts": {
+    "supabase": "supabase",
+    "supabase:init": "supabase init",
+    "supabase:login": "supabase login",
+    "supabase:link": "supabase link",
+    "supabase:start": "supabase start",
+    "supabase:stop": "supabase stop",
+    "supabase:status": "supabase status",
+    "supabase:db:push": "supabase db push"
+  },
+  "devDependencies": {
+    "supabase": "2.111.0"
+  }
+}
