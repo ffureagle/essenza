@@ -11,21 +11,13 @@ type Props = {
   onPress: () => void;
 };
 
-function blendedScore(base: number, count: number, user?: number) {
-  if (user === undefined) return base;
-  return (base * count + user) / (count + 1);
-}
-
 export function DupeCard({ dupe, userRating, rank, onPress }: Props) {
-  const similarity = Math.round(
-    blendedScore(dupe.scores.similarity, dupe.ratingCount, userRating?.similarity),
-  );
-  const ratingCount = dupe.ratingCount + (userRating ? 1 : 0);
+  const similarity = Math.round(dupe.scores.similarity);
 
   return (
     <Pressable
       accessibilityRole="button"
-      accessibilityLabel={`${dupe.brand} ${dupe.name}, yüzde ${similarity} benzerlik. Puanla.`}
+      accessibilityLabel={`${dupe.brand} ${dupe.name}, yüzde ${similarity} benzerlik. ${userRating ? 'Puan detayını aç.' : 'Puanla.'}`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
@@ -48,9 +40,9 @@ export function DupeCard({ dupe, userRating, rank, onPress }: Props) {
         <View style={styles.metaRow}>
           <Text style={styles.price}>{dupe.price}</Text>
           <View style={styles.dot} />
-          <Text style={styles.votes}>{ratingCount} oy</Text>
+          <Text style={styles.votes}>{dupe.ratingCount} oy</Text>
         </View>
-        {userRating && <Text style={styles.yourVote}>Oyun kaydedildi</Text>}
+        {userRating && <Text style={styles.yourVote}>Oyun kaydedildi · Detayları gör</Text>}
       </View>
       <View style={styles.scoreWrap}>
         <Text style={styles.score}>{similarity}</Text>
